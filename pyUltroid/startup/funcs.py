@@ -34,7 +34,6 @@ from telethon.tl.functions.channels import (
     EditPhotoRequest,
     InviteToChannelRequest,
 )
-from telethon.tl.functions.channels import JoinChannelRequest
 from telethon.tl.functions.contacts import UnblockRequest
 from telethon.tl.types import (
     ChatAdminRights,
@@ -502,11 +501,6 @@ async def ready():
             LOGS.exception(ef)
     if spam_sent and not spam_sent.media:
         udB.set_key("LAST_UPDATE_LOG_SPAM", spam_sent.id)
-
-    try:
-        await ultroid_bot(JoinChannelRequest("TheUltroid"))
-    except Exception as er:
-        LOGS.exception(er)
 
 
 async def WasItRestart(udb):
